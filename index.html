@@ -18,13 +18,15 @@ button.go{font-size:15px;padding:9px 20px;background:var(--teal);color:#111;font
 #dl button{display:block;width:100%;margin:8px 0 0;text-align:left}#dl .note{margin-top:6px}#dl button.done{opacity:.6;background:none;color:var(--mut);border-color:var(--line)}
 a{color:var(--teal)}
 .pill{display:inline-block;margin-top:10px;padding:8px 18px;border:1.5px solid var(--teal);border-radius:20px;color:var(--teal);font-size:14px}#fsb,#fsb1,#fsb2{margin-top:8px}
-</style></head><body>
+</style><style>.tcmc-help>summary{cursor:pointer;font-size:.92rem;font-weight:600;line-height:1.4;padding:6px 0;list-style:none}.tcmc-help>summary::-webkit-details-marker{display:none}.tcmc-help>summary::after{content:" ▾"}.tcmc-help[open]>summary::after{content:" ▴"}.tcmc-help:not([open])>:not(summary){display:none}.tcmc-help>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style></head><body>
 <div id="errbar" style="display:none;position:sticky;top:0;z-index:9;background:#5a1d1d;color:#fff;padding:8px 12px;font-size:13px"></div>
 <script>(function(){function show(t){var e=document.getElementById('errbar');if(e){e.style.display='block';e.textContent='⚠ 程式錯誤 Script error：'+t+'（請把這行文字告訴開發者 please report this line）'}}
 window.onerror=function(m,s,l){show(m+' (line '+l+')')};window.addEventListener('unhandledrejection',function(ev){show((ev.reason&&ev.reason.message)||ev.reason)})})();</script>
 <main>
 <h1>變速移調轉檔 <span style="font-weight:400">/ Tempo &amp; Key Converter</span></h1>
-<p class="sub">v1.0 · 練唱室 Practice Room · 檔案在你的裝置內處理，不會上傳 Processed on your device<br><a href="practice-converter-manual-zh.html">📄 中文說明</a> · <a href="practice-converter-manual-en.html">📄 EN Manual</a></p>
+<p class="sub">v1.0 · 練唱室 Practice Room · 檔案在你的裝置內處理，不會上傳 Processed on your device</p><details class="tcmc-help"><summary>說明 / Help</summary>
+<div class="sub"><a href="practice-converter-manual-zh.html">📄 中文說明</a> · <a href="practice-converter-manual-en.html">📄 EN Manual</a></div>
+</details>
 <section><label class="drop" id="drop" for="fi">拖曳音檔到此，或點擊選取（可多選）<br><small>Drop audio files here or tap to choose (multiple OK)</small><br><small>手機：選檔畫面可多選（iPhone 點「選取」），也可以再點一次逐一加入</small><input type="file" id="fi" multiple accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.opus,.aif,.aiff,audio/*"><span class="pill">選擇檔案 Choose files</span></label><button id="fsb" type="button" hidden>📁 電腦版 Chrome／Edge：記住上次資料夾 Remember last folder</button><div id="list"></div></section>
 <section><h2>速度 Tempo</h2>
 <div class="row"><label style="width:auto">原曲 BPM（選填 Optional）</label><input type="number" id="b0" placeholder="例如 96" min="20" max="300" step="0.1" inputmode="decimal"></div>
@@ -43,11 +45,15 @@ window.onerror=function(m,s,l){show(m+' (line '+l+')')};window.addEventListener(
 <div class="note" id="engnote">預設為高品質：多聲部時音高誤差最大約 1.4 ¢（測試值）（標準引擎在測試中可達 10 ¢ 以上），但每軌每 4 分鐘約需 20–60 秒，依裝置而定。需要瀏覽器支援 AudioWorklet，不支援時自動改用標準。 HQ is the default: worst-case ~1.4 ¢ pitch error on polyphony (tests) (Standard reached 10 ¢+ in tests) but needs ~20–60 s per 4-min track; falls back to Standard if unsupported.</div></section>
 <section><h2>試聽 Preview</h2><div class="note" id="sum"></div>
 <p><button class="go" id="pv" disabled>▶ 試聽 Preview</button></p><div id="pst"></div>
-<div class="note">試聽播放處理後的混音（套用各軌音量、左右、靜音）；每次按試聽都會依目前設定重新處理。想單聽某一軌，把其他軌靜音。播放中調整音量、左右、靜音會立即生效；速度與移調要重新按試聽。<br>Preview plays the processed mix using the current settings each time. Mute other tracks to hear one part. Volume, pan and mute apply live; speed and key need a new preview.</div></section>
+<details class="tcmc-help"><summary>說明：試聽 / Preview help</summary>
+<div class="note">試聽播放處理後的混音（套用各軌音量、左右、靜音）；每次按試聽都會依目前設定重新處理。想單聽某一軌，把其他軌靜音。播放中調整音量、左右、靜音會立即生效；速度與移調要重新按試聽。<br>Preview plays the processed mix using the current settings each time. Mute other tracks to hear one part. Volume, pan and mute apply live; speed and key need a new preview.</div>
+</details></section>
 <section><h2>匯出 Export</h2>
 <div class="row"><select id="mode"><option value="sep">各聲部分開 Separate files</option><option value="mix">混成一個 One mix</option></select>
 <select id="fmt"><option value="wav16">WAV 16-bit</option><option value="wav24">WAV 24-bit</option><option value="mp3-192">MP3 192 kbps</option><option value="mp3-320">MP3 320 kbps</option></select></div>
+<details class="tcmc-help"><summary>說明：匯出 / Export help</summary>
 <div class="note">分開匯出保留各檔原本的音量與左右平衡；混合匯出套用上方各軌的音量、左右與靜音。<br>Separate keeps each file's own balance; One mix applies the track volume, pan and mute above.</div>
+</details>
 <p><button class="go" id="go" disabled>匯出 Export</button></p><div id="st"></div><div id="dl"></div></section>
 <footer style="text-align:center;font-size:12px;color:var(--mut);margin-top:20px;line-height:1.8">© 2026 TCMC · <a href="https://creativecommons.org/licenses/by-nc/4.0/" style="color:inherit">CC BY-NC 4.0</a> · 教學使用不限收費，詳見 <a href="https://tcmctw.github.io/" style="color:inherit">tcmctw.github.io</a></footer>
 </main>
